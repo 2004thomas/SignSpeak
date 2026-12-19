@@ -1,0 +1,46 @@
+@'
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Node and Expo
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Build output
+build/
+*.egg-info/
+
+# ML models and datasets
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pkl
+*.joblib
+
+# Private/raw data
+ml/datasets/
+assets/isl_videos/
+assets/isl_animations/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+'@ | Set-Content -Encoding UTF8 .gitignore
