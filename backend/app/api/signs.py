@@ -2,10 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from app.schemas.sign import SignCreate, SignResponse, SignUpdate
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-
 from app.api.dependencies import get_db
 from app.models import Sign
-from app.schemas.sign import SignCreate, SignResponse
 
 
 router = APIRouter(
