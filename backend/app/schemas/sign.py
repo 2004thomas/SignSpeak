@@ -3,6 +3,7 @@ from pydantic import model_validator
 from pydantic import field_validator
 
 class SignCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     concept: str = Field(min_length=1, max_length=150)
     malayalam_text: str = Field(min_length=1, max_length=255)
     english_gloss: str = Field(min_length=1, max_length=150)
@@ -24,6 +25,7 @@ class SignResponse(BaseModel):
 
 
 class SignUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     concept: str | None = Field(
         default=None,
         min_length=1,

@@ -120,6 +120,32 @@ def test_update_sign_cannot_set_verified_status(client):
 
     assert response.status_code == 422
 
+def test_update_sign_rejects_verification_field_with_valid_data(client):
+    create_response = client.post(
+        "/api/v1/signs",
+        json={
+            "concept": "HELLO",
+            "malayalam_text": "നമസ്കാരം",
+            "english_gloss": "HELLO",
+        },
+    )
+
+    sign_id = create_response.json()["id"]
+
+    response = client.patch(
+        f"/api/v1/signs/{sign_id}",
+        json={
+            "concept": "GOOD MORNING",
+            "is_verified": True,
+        },
+    )
+
+    assert response.status_code == 422
+
+    get_response = client.get(f"/api/v1/signs/{sign_id}")
+
+    assert get_response.json()["concept"] == "HELLO"
+    assert get_response.json()["is_verified"] is False
 
 def test_delete_sign(client):
     create_response = client.post(
